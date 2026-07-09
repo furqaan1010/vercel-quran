@@ -1,0 +1,97 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #08130f;
+  color: #eef8f1;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background:
+  radial-gradient(circle at top left, rgba(35, 176, 116, 0.25), transparent 30rem),
+  linear-gradient(135deg, #07120e 0%, #0c2018 50%, #06100d 100%);
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+
+.app-shell {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero-card, .reader-card, .favorites-card {
+  border: 1px solid rgba(218, 194, 127, .22);
+  background: rgba(7, 24, 18, .78);
+  box-shadow: 0 24px 80px rgba(0,0,0,.32);
+  border-radius: 28px;
+  padding: 28px;
+  backdrop-filter: blur(18px);
+}
+
+.hero-card { margin-bottom: 22px; }
+.brand-row { display: flex; gap: 16px; align-items: center; }
+.brand-icon {
+  width: 62px; height: 62px; border-radius: 20px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, #166c4d, #d1ad55);
+  color: white;
+}
+.eyebrow { margin: 0 0 4px; text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; color: #d9bd73; font-weight: 700; }
+h1, h2, h3 { margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 4.5rem); line-height: .95; }
+h2 { font-size: clamp(1.7rem, 4vw, 3rem); }
+.intro { max-width: 650px; color: #c9d8cd; font-size: 1.12rem; line-height: 1.65; }
+
+.search-row { margin-top: 24px; }
+.search-row label { display: block; margin-bottom: 10px; color: #dce9df; font-weight: 700; }
+.input-wrap {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
+  border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 10px;
+  background: rgba(255,255,255,.06);
+}
+.input-wrap input {
+  min-width: 0; border: 0; outline: 0; background: transparent; color: white; font-size: 1.1rem;
+}
+.input-wrap button, .quick-actions button, .favorite-list button {
+  border: 0; border-radius: 14px; padding: 12px 18px; color: #062016;
+  background: #d7bb6e; font-weight: 800;
+}
+.quick-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.quick-actions button { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.10); color: #eef8f1; border: 1px solid rgba(255,255,255,.12); }
+.quick-actions button.active { background: #d7bb6e; color: #062016; }
+
+.reader-header { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 20px; }
+.reader-header a { color: #d9bd73; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; font-weight: 800; }
+.status, .error-box { padding: 18px; border-radius: 18px; background: rgba(255,255,255,.08); color: #dce9df; display: flex; align-items: center; gap: 10px; }
+.error-box { border: 1px solid rgba(255, 120, 120, .35); color: #ffd1d1; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.mushaf-page {
+  background: #fbf8ed;
+  color: #15100b;
+  border-radius: 22px;
+  padding: clamp(22px, 5vw, 52px);
+  min-height: 620px;
+  box-shadow: inset 0 0 0 8px rgba(212, 180, 100, .16);
+}
+.ayah {
+  margin: 0 0 22px;
+  text-align: justify;
+  font-family: "Times New Roman", "Amiri", serif;
+  font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+  line-height: 2.15;
+}
+.ayah-number { color: #8a6b23; white-space: nowrap; margin-inline-start: 10px; font-size: .72em; }
+.favorites-card { margin-top: 22px; }
+.favorite-list { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.favorite-list button { background: rgba(255,255,255,.10); color: #eef8f1; border: 1px solid rgba(255,255,255,.12); }
+
+@media (max-width: 640px) {
+  .reader-header { align-items: flex-start; flex-direction: column; }
+  .input-wrap { grid-template-columns: auto 1fr; }
+  .input-wrap button { grid-column: 1 / -1; width: 100%; }
+  .quick-actions button { flex: 1; justify-content: center; }
+  .mushaf-page { min-height: 520px; }
+}
